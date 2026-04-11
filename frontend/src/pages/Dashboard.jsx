@@ -26,7 +26,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 
 // Recharts components for professional charts
 import {
@@ -101,13 +101,13 @@ function Dashboard() {
       // Fetch ALL dashboard data in parallel using Promise.all
       // This is faster than fetching sequentially (one after another)
       const [statsRes, topRes, trendsRes, issuesRes, catRes, actionRes, alertsRes] = await Promise.all([
-        axios.get('/api/dashboard/stats'),
-        axios.get('/api/dashboard/top-returned'),
-        axios.get('/api/dashboard/trends'),
-        axios.get('/api/dashboard/issue-distribution'),
-        axios.get('/api/dashboard/category-issues'),
-        axios.get('/api/dashboard/action-summary'),
-        axios.get('/api/dashboard/alerts'),
+        api.get('/api/dashboard/stats'),
+        api.get('/api/dashboard/top-returned'),
+        api.get('/api/dashboard/trends'),
+        api.get('/api/dashboard/issue-distribution'),
+        api.get('/api/dashboard/category-issues'),
+        api.get('/api/dashboard/action-summary'),
+        api.get('/api/dashboard/alerts'),
       ]);
 
       setStats(statsRes.data);

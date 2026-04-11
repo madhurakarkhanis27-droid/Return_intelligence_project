@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 import { AlertTriangle, Shield, Star } from 'lucide-react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import AnimatedCounter from '../components/AnimatedCounter';
@@ -19,7 +19,7 @@ function FakeReviewDetector() {
       try {
         setLoadingProducts(true);
         setError(null);
-        const response = await axios.get('/api/products');
+        const response = await api.get('/api/products');
         const loadedProducts = response.data;
         setProducts(loadedProducts);
         if (loadedProducts.length > 0) {
@@ -42,7 +42,7 @@ function FakeReviewDetector() {
     async function fetchAnalysis() {
       try {
         setLoadingAnalysis(true);
-        const response = await axios.get(`/api/products/${selectedProductId}/fake-reviews`);
+        const response = await api.get(`/api/products/${selectedProductId}/fake-reviews`);
         setAnalysis(response.data);
       } catch (err) {
         console.error('Failed to load fake review analysis:', err);

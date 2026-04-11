@@ -23,7 +23,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
 import {
   ArrowLeft, Package, Star, RotateCcw, AlertTriangle,
@@ -64,12 +64,12 @@ function ProductDetail() {
         setError(null);
 
         // Product detail is required; recommendations are optional.
-        const detailRes = await axios.get(`/api/products/${id}?t=${Date.now()}`);
+        const detailRes = await api.get(`/api/products/${id}?t=${Date.now()}`);
         setData(detailRes.data);
 
         if (showRecommendations) {
           try {
-            const recsRes = await axios.get(`/api/products/${id}/recommendations`);
+            const recsRes = await api.get(`/api/products/${id}/recommendations`);
             setRecommendations(recsRes.data);
           } catch (recsError) {
             console.error('Failed to load recommendations:', recsError);

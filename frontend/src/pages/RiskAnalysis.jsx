@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 import {
   ArrowRight,
   Package,
@@ -21,7 +21,7 @@ function RiskAnalysis() {
       try {
         setLoading(true);
         setError(null);
-        const response = await axios.get('/api/products');
+        const response = await api.get('/api/products');
         setProducts(response.data);
       } catch (err) {
         console.error('Failed to load risk analysis:', err);

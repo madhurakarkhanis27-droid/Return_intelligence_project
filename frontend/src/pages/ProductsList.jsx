@@ -5,7 +5,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 import { Grid2x2, Package, Search } from 'lucide-react';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -79,7 +79,7 @@ function ProductsList() {
     async function fetchProducts() {
       try {
         setLoading(true);
-        const response = await axios.get(`/api/products?t=${Date.now()}`);
+        const response = await api.get(`/api/products?t=${Date.now()}`);
         setProducts(response.data);
       } catch (err) {
         console.error('Failed to load products:', err);
